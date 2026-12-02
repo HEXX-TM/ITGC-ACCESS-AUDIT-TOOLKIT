@@ -1,0 +1,7 @@
+sod_id,role_a,role_b,criticite,controle_compensatoire
+SOD-01,Création fournisseur,Ordonnancement / paiement,Critique,Double validation bancaire
+SOD-02,Modification du RIB fournisseur,Ordonnancement / paiement,Critique,Revue des modifications de RIB
+SOD-03,Saisie de facture fournisseur,Validation / approbation de facture,Élevée,Workflow d'approbation
+SOD-04,Saisie d'écriture comptable,Validation d'écriture / clôture,Élevée,Revue indépendante du journal
+SOD-05,Administrateur systeme,Rôle comptable (saisie / validation),Élevée,Journalisation des actions d'administration
+SOD-06,Modification de salaire (paie),Validation de la paie,Élevée,Contrôle indépendant de la paie

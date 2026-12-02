@@ -2,14 +2,20 @@
 """
 Génération de l'environnement de test MGSI (CdCF CDC-ITGC-2026-V2.0).
 
-Sorties (data/synthetic/) :
-  rh.csv, ad.csv, erp.csv, ground_truth.csv
-  + privileged_register.csv, service_accounts.csv (registres nécessaires aux
-    contrôles C-03 / C-07, à copier ensuite dans config/)
+Sorties :
+  data/synthetic/ : rh.csv, ad.csv, erp.csv, ground_truth.csv
+  config/         : privileged_register.csv, service_accounts.csv,
+                    sod_matrix.csv, role_department_map.csv
+                    (générés à partir des constantes du script : aucune désynchronisation possible)
 
 Principe : chaque cas est injecté ET écrit dans la vérité terrain au même endroit
 (add_truth), à partir d'un état en mémoire (people) sérialisé à la fin.
 Injection 100 % déterministe : un seul rng = random.Random(42), index distincts.
+
+Ordre de fin de génération :
+  1) validate()        : contrôle de cohérence sur les données PROPRES
+  2) to_ad_native()    : lastLogonTimestamp converti en FILETIME (format natif AD)
+  3) add_noise()       : bruit de qualité (espaces, casse) APRÈS la vérité terrain
 
 Règle de modélisation : un compte sans matricule à identifiant générique (admin,
 compta_02...) est rapporté en C-03 uniquement, pas en C-02a (priorité C-03 > C-02, § 5.2).
@@ -30,6 +36,7 @@ SEED = 42
 NUM_USERS = 500
 DOMAIN = "entreprise.ma"
 SAM_MAX_LEN = 20
+TAUX_BRUIT = 0.08  # proportion de cellules "sales" (espaces, casse) ajoutées à la fin
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CONFIG_PATH = os.path.join(ROOT_DIR, "config", "config.yaml")
@@ -37,12 +44,19 @@ OUT_DIR = os.path.join(ROOT_DIR, "data", "synthetic")
 CONFIG_DIR = os.path.dirname(CONFIG_PATH)
 
 DEPARTMENTS = ["Finance", "IT", "RH", "Commercial", "Production"]
-DEPT_ROLES = {  # rôle[0] = rôle par défaut ; rôle[0] sert aussi de "droit résiduel" pour les Movers
-    "Finance": ["Saisie de facture fournisseur", "Consultation comptable"],
-    "IT": ["Support technique", "Supervision infrastructure"],
-    "RH": ["Gestionnaire RH", "Consultation dossiers personnel"],
-    "Commercial": ["Chargé commercial", "Suivi clients"],
-    "Production": ["Opérateur production", "Planification production"],
+# 6 rôles métier par département (>= seuil + 1, nécessaire pour C-06b).
+# rôle[0] = rôle par défaut ; rôle[0] sert aussi de "droit résiduel" pour les Movers.
+DEPT_ROLES = {
+    "Finance": ["Saisie de facture fournisseur", "Consultation comptable", "Rapprochement bancaire",
+                "Suivi des immobilisations", "Reporting financier", "Gestion des notes de frais"],
+    "IT": ["Support technique", "Supervision infrastructure", "Gestion des tickets",
+           "Gestion des sauvegardes", "Gestion des licences", "Supervision réseau"],
+    "RH": ["Gestionnaire RH", "Consultation dossiers personnel", "Suivi des congés",
+           "Gestion des formations", "Suivi du recrutement", "Reporting RH"],
+    "Commercial": ["Chargé commercial", "Suivi clients", "Gestion des devis",
+                   "Suivi des commandes clients", "Reporting ventes", "Gestion des prospects"],
+    "Production": ["Opérateur production", "Planification production", "Suivi des stocks",
+                   "Contrôle qualité", "Gestion de maintenance", "Reporting production"],
 }
 DEPT_POSTES = {
     "Finance": ["Comptable", "Contrôleur de gestion", "Trésorier"],
@@ -71,6 +85,7 @@ def load_config(path=CONFIG_PATH):
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     seuils = cfg.get("seuils", {})
+    priv = cfg.get("privileges", {})
     return {
         "date_audit": _to_date(cfg["audit"]["date_audit"]),
         "periode_debut": _to_date(cfg["audit"].get("periode_debut", "2026-01-01")),
@@ -78,16 +93,81 @@ def load_config(path=CONFIG_PATH):
         "marge": int(seuils.get("marge_replication_ad_jours", 14)),
         "tol_joiner": int(seuils.get("tolerance_joiner_jours", 7)),
         "revue": int(seuils.get("revue_privilegies_jours", 365)),
+        "roles_max": int(seuils.get("roles_par_utilisateur_max", 5)),
+        "groupes_ad_priv": list(priv.get("groupes_ad", ["Domain Admins", "Administrators"])),
+        "roles_erp_priv": list(priv.get("roles_erp", ["Administrateur systeme", "Gestionnaire des droits"])),
     }
 
 
 CFG = load_config()
 DATE_AUDIT = CFG["date_audit"]
 PERIODE_DEBUT = CFG["periode_debut"]
-DORMANT = CFG["dormant"]                    # 90
+DORMANT = CFG["dormant"]                      # 90
 DORMANT_HAUT = CFG["dormant"] + CFG["marge"]  # 104 : au-delà = "confirmé"
-TOL_JOINER = CFG["tol_joiner"]              # 7
-REVUE_MAX = CFG["revue"]                    # 365
+TOL_JOINER = CFG["tol_joiner"]                # 7
+REVUE_MAX = CFG["revue"]                      # 365
+ROLES_MAX = CFG["roles_max"]                  # 5
+GROUPES_AD_PRIV = CFG["groupes_ad_priv"]
+ROLES_ERP_PRIV = CFG["roles_erp_priv"]
+ROLE_ADMIN_ERP = ROLES_ERP_PRIV[0]            # "Administrateur systeme" : libellé UNIQUE, lu dans config.yaml
+
+assert all(len(r) >= ROLES_MAX + 1 for r in DEPT_ROLES.values()), \
+    "DEPT_ROLES : il faut au moins ROLES_MAX + 1 rôles par département (C-06b)"
+
+
+# ---------------------------------------------------------------
+# RÉFÉRENTIEL SoD ET RÔLES (source unique -> exporté dans config/)
+# ---------------------------------------------------------------
+# Les 6 couples de l'Annexe C du CdCF. SOD-05 utilise ROLE_ADMIN_ERP (même libellé que config.yaml).
+SOD_MATRIX = [
+    {"sod_id": "SOD-01", "role_a": "Création fournisseur", "role_b": "Ordonnancement / paiement",
+     "criticite": "Critique", "controle_compensatoire": "Double validation bancaire"},
+    {"sod_id": "SOD-02", "role_a": "Modification du RIB fournisseur", "role_b": "Ordonnancement / paiement",
+     "criticite": "Critique", "controle_compensatoire": "Revue des modifications de RIB"},
+    {"sod_id": "SOD-03", "role_a": DEPT_ROLES["Finance"][0], "role_b": "Validation / approbation de facture",
+     "criticite": "Élevée", "controle_compensatoire": "Workflow d'approbation"},
+    {"sod_id": "SOD-04", "role_a": "Saisie d'écriture comptable", "role_b": "Validation d'écriture / clôture",
+     "criticite": "Élevée", "controle_compensatoire": "Revue indépendante du journal"},
+    {"sod_id": "SOD-05", "role_a": ROLE_ADMIN_ERP, "role_b": "Rôle comptable (saisie / validation)",
+     "criticite": "Élevée", "controle_compensatoire": "Journalisation des actions d'administration"},
+    {"sod_id": "SOD-06", "role_a": "Modification de salaire (paie)", "role_b": "Validation de la paie",
+     "criticite": "Élevée", "controle_compensatoire": "Contrôle indépendant de la paie"},
+]
+SOD_ROLES = {m["sod_id"]: (m["role_a"], m["role_b"]) for m in SOD_MATRIX}
+
+# Départements d'appartenance des rôles qui ne sont PAS dans DEPT_ROLES (rôles SoD / admin)
+SOD_ROLE_DEPT = {
+    "Création fournisseur": "Finance",
+    "Modification du RIB fournisseur": "Finance",
+    "Ordonnancement / paiement": "Finance",
+    "Validation / approbation de facture": "Finance",
+    "Saisie d'écriture comptable": "Finance",
+    "Validation d'écriture / clôture": "Finance",
+    "Rôle comptable (saisie / validation)": "Finance",
+    "Modification de salaire (paie)": "RH",
+    "Validation de la paie": "RH",
+    ROLE_ADMIN_ERP: "IT",
+}
+
+# Cas SoD injectés : (identifiant SoD, département du salarié). Les rôles viennent de SOD_MATRIX.
+SOD_CASES = [("SOD-01", "Finance"), ("SOD-03", "Finance"), ("SOD-05", "IT"), ("SOD-06", "RH")]
+
+
+def build_role_dept_map():
+    """Table 'qui appartient à quel département' (utilisée par C-06). Une ligne par groupe AD / rôle ERP."""
+    rows = []
+    for g in COMMON_GROUPS:
+        rows.append({"type": "groupe_ad", "nom": g, "departement": "COMMUN", "socle_commun": 1})
+    for dept in DEPARTMENTS:
+        rows.append({"type": "groupe_ad", "nom": f"GRP_{dept}", "departement": dept, "socle_commun": 0})
+    for dept, roles in DEPT_ROLES.items():
+        for r in roles:
+            rows.append({"type": "role_erp", "nom": r, "departement": dept, "socle_commun": 0})
+    for r, dept in SOD_ROLE_DEPT.items():
+        rows.append({"type": "role_erp", "nom": r, "departement": dept, "socle_commun": 0})
+    noms = [(r["type"], r["nom"]) for r in rows]
+    assert len(noms) == len(set(noms)), "role_department_map : doublon de rôle / groupe"
+    return rows
 
 
 # ---------------------------------------------------------------
@@ -104,6 +184,21 @@ def fmt(x):
 
 def clamp(x, lo, hi):
     return max(lo, min(x, hi))
+
+
+# FILETIME Windows : nombre d'intervalles de 100 ns depuis le 01/01/1601 (UTC). Calcul en entiers (pas de float).
+FILETIME_EPOCH = date(1601, 1, 1)
+TICKS_PAR_JOUR = 86400 * 10_000_000
+
+
+def to_filetime(x):
+    """date -> entier FILETIME (minuit UTC)."""
+    return (x - FILETIME_EPOCH).days * TICKS_PAR_JOUR
+
+
+def from_filetime(ft):
+    """entier FILETIME -> date (sert à vérifier la conversion aller-retour)."""
+    return FILETIME_EPOCH + timedelta(days=int(ft) // TICKS_PAR_JOUR)
 
 
 def slugify(text):
@@ -180,7 +275,7 @@ def build_population(rng, fake):
             "date_depart": None, "statut": "Actif",
             "departement_precedent": "", "date_mutation": None,
             "ad": {"active": True, "last_logon": d(rng.randint(1, 30)),
-                   "created": None, "mail": email, "groups": []},
+                   "created": None, "mail": email, "groups": [], "emp_id_blank": False},
             "erp": {"user_id": f"ERP_{i + 1:04d}", "active": True,
                     "last_login": d(rng.randint(1, 30)), "created": None, "roles": []},
         }
@@ -272,6 +367,30 @@ def inject_c02(rng, take, ledger):
 
 
 # ---------------------------------------------------------------
+# CLÉS DE RAPPROCHEMENT : employeeID vide + homonymes (pièges C-02a)
+# ---------------------------------------------------------------
+def inject_cles_rapprochement(rng, take, used, ledger):
+    # Piège : salarié réel dont l'employeeID est VIDE en AD -> retrouvé par l'email (clé niveau 2)
+    p, = take(1)
+    p["ad"]["emp_id_blank"] = True
+    add_truth(ledger, p["login"], "AD", p["matricule"], "C-02", "non_anomalie",
+              "Piège : employeeID vide en AD, salarié retrouvé par email (clé de niveau 2), pas un orphelin",
+              sous_controle="C-02a")
+
+    # Piège : deux homonymes (même nom + prénom), départagés par le matricule
+    a, b = take(2)
+    b["prenom"], b["nom"] = a["prenom"], a["nom"]
+    b["login"] = make_login(b["prenom"], b["nom"], used)   # ex: jean.dupont2 (a garde jean.dupont)
+    b["email"] = f"{b['login']}@{DOMAIN}"
+    b["ad"]["mail"] = b["email"]
+    desc = (f"Piège : homonymes {a['prenom']} {a['nom']} ({a['matricule']} et {b['matricule']}), "
+            "à départager par le matricule, jamais par nom + prénom")
+    for q in (a, b):
+        add_truth(ledger, q["login"], "AD", q["matricule"], "C-02", "non_anomalie", desc,
+                  sous_controle="C-02a")
+
+
+# ---------------------------------------------------------------
 # C-04 : DORMANTS
 # ---------------------------------------------------------------
 def inject_c04(rng, take, ledger):
@@ -314,21 +433,24 @@ def inject_c04(rng, take, ledger):
 # ---------------------------------------------------------------
 # C-05 : SoD (une ligne ERP par rôle)
 # ---------------------------------------------------------------
-SOD_CASES = [
-    ("SOD-01", "Finance", ("Création fournisseur", "Ordonnancement / paiement")),
-    ("SOD-03", "Finance", ("Saisie de facture fournisseur", "Validation / approbation de facture")),
-    ("SOD-05", "IT", ("Administration système ERP", "Rôle comptable (saisie / validation)")),
-    ("SOD-06", "RH", ("Modification de salaire (paie)", "Validation de la paie")),
-]
-
-
 def inject_c05(rng, take, ledger):
-    for (sod_id, dept, roles), p in zip(SOD_CASES, take(len(SOD_CASES))):
+    """Renvoie des lignes de registre privilégié : le rôle admin ERP de SOD-05 est un rôle
+    privilégié ; on l'inscrit (revue à jour) pour ne pas créer un C-07 involontaire."""
+    register = []
+    for (sod_id, dept), p in zip(SOD_CASES, take(len(SOD_CASES))):
+        role_a, role_b = SOD_ROLES[sod_id]
         set_department(p, dept)
-        p["erp"]["roles"] = list(roles)
+        p["erp"]["roles"] = [role_a, role_b]
         add_truth(ledger, p["erp"]["user_id"], "ERP", p["matricule"], "C-05", "anomalie",
-                  f"Conflit {sod_id} : {roles[0]} + {roles[1]}",
+                  f"Conflit {sod_id} : {role_a} + {role_b}",
                   sous_controle=sod_id, statut_attendu="confirmé")
+        if role_a in ROLES_ERP_PRIV or role_b in ROLES_ERP_PRIV:
+            approb, revue = d(400), d(100)
+            ensure_hired_before(p, approb, rng)
+            register.append({"account_id": p["login"], "source": "ERP",
+                             "justification": "Administration ERP", "approbateur": "RSSI",
+                             "date_approbation": fmt(approb), "date_derniere_revue": fmt(revue)})
+    return register
 
 
 # ---------------------------------------------------------------
@@ -366,6 +488,24 @@ def inject_c06(rng, take, ledger):
     add_truth(ledger, p["erp"]["user_id"], "ERP", p["matricule"], "C-06", "non_anomalie", desc, sous_controle="C-06a")
 
 
+def inject_c06b(rng, take, ledger):
+    """C-06b : sur-habilitation. 6 rôles ERP (> seuil) = anomalie ; exactement 5 rôles = piège.
+    Les rôles sont tous du département du salarié (pas de mover, pas de couple SoD)."""
+    p_over, p_edge = take(2)
+
+    set_department(p_over, "Commercial")
+    p_over["erp"]["roles"] = DEPT_ROLES["Commercial"][:ROLES_MAX + 1]
+    add_truth(ledger, p_over["erp"]["user_id"], "ERP", p_over["matricule"], "C-06", "anomalie",
+              f"Sur-habilitation : {ROLES_MAX + 1} rôles ERP (seuil {ROLES_MAX})",
+              sous_controle="C-06b", statut_attendu="confirmé")
+
+    set_department(p_edge, "Production")
+    p_edge["erp"]["roles"] = DEPT_ROLES["Production"][:ROLES_MAX]
+    add_truth(ledger, p_edge["erp"]["user_id"], "ERP", p_edge["matricule"], "C-06", "non_anomalie",
+              f"Piège : exactement {ROLES_MAX} rôles ERP (seuil {ROLES_MAX} non dépassé)",
+              sous_controle="C-06b")
+
+
 # ---------------------------------------------------------------
 # C-07 : COMPTES PRIVILÉGIÉS (salariés) -> renvoie le registre approuvé
 # ---------------------------------------------------------------
@@ -385,7 +525,7 @@ def inject_c07(rng, take, ledger):
     revue = d(REVUE_MAX + 150)
     approb = revue - timedelta(days=60)
     ensure_hired_before(p_old, approb, rng)
-    p_old["erp"]["roles"].append("Administrateur systeme")
+    p_old["erp"]["roles"].append(ROLE_ADMIN_ERP)
     register.append({"account_id": p_old["login"], "source": "ERP",
                      "justification": "Administration ERP", "approbateur": "RSSI",
                      "date_approbation": fmt(approb), "date_derniere_revue": fmt(revue)})
@@ -437,7 +577,8 @@ def serialize_people(people):
         ad, erp = p["ad"], p["erp"]
         last_ad = clamp(ad["last_logon"], hire, DATE_AUDIT) if ad["last_logon"] else None
         last_erp = clamp(erp["last_login"], hire, DATE_AUDIT) if erp["last_login"] else None
-        ad_rows.append(ad_row(p["login"], p["matricule"], ad["mail"], ad["active"],
+        emp_id = "" if ad["emp_id_blank"] else p["matricule"]   # cas "employeeID vide"
+        ad_rows.append(ad_row(p["login"], emp_id, ad["mail"], ad["active"],
                               last_ad, ad["created"] or hire, ad["groups"]))
         erp_rows += erp_rows_for(erp["user_id"], p["login"], p["email"], p["matricule"],
                                  erp["roles"], erp["active"], erp["created"] or hire, last_erp)
@@ -486,7 +627,7 @@ def inject_extras(rng, fake, used, ledger):
               "Compte générique « compta_02 » non justifié", statut_attendu="confirmé")
 
     uid = new_erp_id()
-    erp_rows += erp_rows_for(uid, "stagiaire_01", f"stagiaire_01@{DOMAIN}", "", ["Consultation comptable"],
+    erp_rows += erp_rows_for(uid, "stagiaire_01", f"stagiaire_01@{DOMAIN}", "", [DEPT_ROLES["Finance"][1]],
                              True, d(rng.randint(100, 400)), d(4))
     add_truth(ledger, uid, "ERP", "", "C-03", "anomalie",
               "Compte générique « stagiaire_01 » non justifié", statut_attendu="confirmé")
@@ -508,6 +649,59 @@ def inject_extras(rng, fake, used, ledger):
 
 
 # ---------------------------------------------------------------
+# POST-TRAITEMENT : format natif AD (FILETIME) puis bruit de qualité
+# ---------------------------------------------------------------
+def to_ad_native(ad_rows):
+    """lastLogonTimestamp : date ISO -> entier FILETIME (vide = jamais connecté)."""
+    for r in ad_rows:
+        if r["lastLogonTimestamp"]:
+            dt = date.fromisoformat(r["lastLogonTimestamp"])
+            ft = to_filetime(dt)
+            assert from_filetime(ft) == dt, f"FILETIME : aller-retour incorrect pour {dt}"
+            r["lastLogonTimestamp"] = ft
+    return ad_rows
+
+
+def _bruit(valeur, r):
+    """Applique UN défaut réaliste à un texte : espace parasite, MAJUSCULES ou Capitalisation."""
+    if not valeur:
+        return valeur
+    choix = r.choice(["espace_fin", "espace_debut", "majuscules", "capitalise"])
+    if choix == "espace_fin":
+        return valeur + " "
+    if choix == "espace_debut":
+        return " " + valeur
+    if choix == "majuscules":
+        return valeur.upper()
+    return valeur.capitalize()
+
+
+def add_noise(rh_rows, ad_rows, erp_rows):
+    """Bruit de qualité appliqué APRÈS la vérité terrain, avec son propre générateur aléatoire
+    (le jeu de données principal ne change pas). Seuls les champs 'texte libre' sont salis ;
+    les clés d'identification (matricule, sAMAccountName, user_id) restent propres pour que
+    la vérité terrain reste exacte."""
+    r = random.Random(SEED + 1)
+    n = 0
+    for row in rh_rows:
+        for champ in ("nom", "prenom", "email"):
+            if r.random() < TAUX_BRUIT:
+                row[champ] = _bruit(row[champ], r)
+                n += 1
+    for row in ad_rows:
+        if r.random() < TAUX_BRUIT:
+            row["mail"] = _bruit(row["mail"], r)
+            n += 1
+    for row in erp_rows:
+        for champ in ("login", "email"):
+            if r.random() < TAUX_BRUIT:
+                row[champ] = _bruit(row[champ], r)
+                n += 1
+    print(f"Bruit de qualité ajouté : {n} cellules modifiées (espaces, casse)")
+    return rh_rows, ad_rows, erp_rows
+
+
+# ---------------------------------------------------------------
 # EXPORT + VALIDATION
 # ---------------------------------------------------------------
 def export_to_csv(rows, filename, fieldnames):
@@ -519,12 +713,23 @@ def export_to_csv(rows, filename, fieldnames):
     print(f"Export complet : {os.path.relpath(filename, ROOT_DIR)} ({len(rows)} lignes)")
 
 
-def validate(rh_rows, ad_rows, erp_rows, ledger):
-    """Garde-fous : unicité, longueur sAMAccountName, dates cohérentes, vérité terrain référençant des comptes réels."""
+def validate(rh_rows, ad_rows, erp_rows, ledger, role_map):
+    """Garde-fous : unicité, longueur sAMAccountName, dates cohérentes, vérité terrain référençant
+    des comptes réels, noms de rôles synchronisés. À appeler sur les données PROPRES (avant bruit)."""
     sams = [r["sAMAccountName"] for r in ad_rows]
     assert len(sams) == len(set(sams)), "sAMAccountName en doublon"
     assert all(len(s) <= SAM_MAX_LEN for s in sams), "sAMAccountName > 20 caractères"
     assert all(r["userAccountControl"] in (512, 514) for r in ad_rows)
+
+    # Noms de rôles / groupes : aucune désynchronisation entre données, config et matrice SoD
+    roles_connus = {m["nom"] for m in role_map if m["type"] == "role_erp"}
+    for r in erp_rows:
+        assert r["role_name"] in roles_connus, f"rôle ERP absent de role_department_map : {r['role_name']}"
+    for m in SOD_MATRIX:
+        assert m["role_a"] in roles_connus and m["role_b"] in roles_connus, f"{m['sod_id']} : rôle inconnu"
+    assert ROLE_ADMIN_ERP in roles_connus
+    for g in ("Domain Admins", "Administrators"):
+        assert g in GROUPES_AD_PRIV, f"groupe {g} absent de privileges.groupes_ad (config.yaml)"
 
     hire = {r["matricule"]: r["date_embauche"] for r in rh_rows}
     for r in rh_rows:
@@ -582,16 +787,23 @@ def main():
     inject_c01(rng, take, ledger)
     inject_c02(rng, take, ledger)
     inject_c04(rng, take, ledger)
-    inject_c05(rng, take, ledger)
+    registre_c05 = inject_c05(rng, take, ledger)
     inject_c06(rng, take, ledger)
-    registre_priv, proprietaire_svc = inject_c07(rng, take, ledger)
+    registre_c07, proprietaire_svc = inject_c07(rng, take, ledger)
+    inject_c06b(rng, take, ledger)
+    inject_cles_rapprochement(rng, take, used, ledger)
+    registre_priv = registre_c05 + registre_c07
 
     rh_rows, ad_rows, erp_rows = serialize_people(people)
     extra_ad, extra_erp = inject_extras(rng, fake, used, ledger)
     ad_rows += extra_ad
     erp_rows += extra_erp
 
-    validate(rh_rows, ad_rows, erp_rows, ledger)
+    role_map = build_role_dept_map()
+    validate(rh_rows, ad_rows, erp_rows, ledger, role_map)   # 1) sur données propres
+
+    ad_rows = to_ad_native(ad_rows)                           # 2) FILETIME
+    rh_rows, ad_rows, erp_rows = add_noise(rh_rows, ad_rows, erp_rows)  # 3) bruit
 
     export_to_csv(rh_rows, os.path.join(OUT_DIR, "rh.csv"),
                   ["matricule", "nom", "prenom", "email", "date_embauche", "date_depart",
@@ -604,7 +816,7 @@ def main():
                    "is_active", "create_date", "last_login"])
     export_to_csv(ledger, os.path.join(OUT_DIR, "ground_truth.csv"), TRUTH_COLUMNS)
 
-    # Registres nécessaires pour que C-03 (svc_backup) et C-07 soient détectables
+    # Fichiers de paramétrage (config/)
     export_to_csv(registre_priv, os.path.join(CONFIG_DIR, "privileged_register.csv"),
                   ["account_id", "source", "justification", "approbateur",
                    "date_approbation", "date_derniere_revue"])
@@ -613,6 +825,10 @@ def main():
                     "description": "Sauvegarde nocturne (connexion non interactive)"}],
                   os.path.join(CONFIG_DIR, "service_accounts.csv"),
                   ["account_id", "source", "proprietaire", "date_expiration_approbation", "description"])
+    export_to_csv(SOD_MATRIX, os.path.join(CONFIG_DIR, "sod_matrix.csv"),
+                  ["sod_id", "role_a", "role_b", "criticite", "controle_compensatoire"])
+    export_to_csv(role_map, os.path.join(CONFIG_DIR, "role_department_map.csv"),
+                  ["type", "nom", "departement", "socle_commun"])
 
     print_summary(ledger)
 

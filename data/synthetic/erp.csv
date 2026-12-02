@@ -1,12 +1,12 @@
 user_id,login,email,matricule,role_name,is_active,create_date,last_login
 ERP_0001,lucie.marie,lucie.marie@entreprise.ma,M0001,Gestionnaire RH,1,2025-09-28,2026-11-06
 ERP_0002,andre.traore,andre.traore@entreprise.ma,M0002,Saisie de facture fournisseur,1,2025-02-11,2026-11-06
-ERP_0003,robert.moulin,robert.moulin@entreprise.ma,M0003,Chargé commercial,1,2023-04-24,2026-11-11
-ERP_0004,maurice.joly,maurice.joly@entreprise.ma,M0004,Support technique,1,2026-03-14,2026-11-23
+ERP_0003,robert.moulin, robert.moulin@entreprise.ma,M0003,Chargé commercial,1,2023-04-24,2026-11-11
+ERP_0004,maurice.joly, maurice.joly@entreprise.ma,M0004,Support technique,1,2026-03-14,2026-11-23
 ERP_0005,nathalie.henry,nathalie.henry@entreprise.ma,M0005,Support technique,1,2022-12-29,2026-11-12
 ERP_0006,margaret.traore,margaret.traore@entreprise.ma,M0006,Chargé commercial,1,2023-04-24,2026-11-22
 ERP_0007,emilie.fernandez,emilie.fernandez@entreprise.ma,M0007,Support technique,1,2026-05-01,2026-11-04
-ERP_0008,jeanne.briand,jeanne.briand@entreprise.ma,M0008,Support technique,1,2023-12-31,2026-11-21
+ERP_0008,jeanne.briand ,jeanne.briand@entreprise.ma,M0008,Support technique,1,2023-12-31,2026-11-21
 ERP_0009,arthur.martinez,arthur.martinez@entreprise.ma,M0009,Chargé commercial,1,2024-06-24,2026-11-27
 ERP_0010,eric.carpentier,eric.carpentier@entreprise.ma,M0010,Opérateur production,1,2024-05-09,2026-11-18
 ERP_0011,nicolas.bodin,nicolas.bodin@entreprise.ma,M0011,Opérateur production,1,2026-02-15,2026-11-15
@@ -24,7 +24,7 @@ ERP_0022,honore.fabre,honore.fabre@entreprise.ma,M0022,Opérateur production,1,2
 ERP_0023,paulette.marques,paulette.marques@entreprise.ma,M0023,Chargé commercial,1,2024-08-08,2026-11-09
 ERP_0024,francois.morin,francois.morin@entreprise.ma,M0024,Support technique,1,2023-10-18,2026-11-21
 ERP_0025,alex.pereira,alex.pereira@entreprise.ma,M0025,Opérateur production,1,2023-03-22,2026-11-21
-ERP_0026,agathe.barre,agathe.barre@entreprise.ma,M0026,Support technique,1,2023-02-04,2026-11-18
+ERP_0026,Agathe.barre,agathe.barre@entreprise.ma,M0026,Support technique,1,2023-02-04,2026-11-18
 ERP_0027,josette.aubry,josette.aubry@entreprise.ma,M0027,Saisie de facture fournisseur,1,2023-07-06,2026-11-27
 ERP_0028,susan.bertrand,susan.bertrand@entreprise.ma,M0028,Chargé commercial,1,2025-07-05,2026-11-24
 ERP_0029,nathalie.jacques,nathalie.jacques@entreprise.ma,M0029,Chargé commercial,1,2024-03-17,2026-11-10
@@ -35,7 +35,7 @@ ERP_0033,veronique.techer,veronique.techer@entreprise.ma,M0033,Support technique
 ERP_0034,laure.etienne,laure.etienne@entreprise.ma,M0034,Gestionnaire RH,1,2025-10-09,2026-11-09
 ERP_0035,hortense.olivier,hortense.olivier@entreprise.ma,M0035,Support technique,1,2025-07-05,2026-11-05
 ERP_0036,maryse.muller,maryse.muller@entreprise.ma,M0036,Opérateur production,1,2023-05-24,2026-11-29
-ERP_0037,benjamin.peltier,benjamin.peltier@entreprise.ma,M0037,Gestionnaire RH,1,2023-08-18,2026-11-26
+ERP_0037,benjamin.peltier,Benjamin.peltier@entreprise.ma,M0037,Gestionnaire RH,1,2023-08-18,2026-11-26
 ERP_0038,michel.leleu,michel.leleu@entreprise.ma,M0038,Opérateur production,1,2025-01-09,2026-11-22
 ERP_0039,stephane.chevalier,stephane.chevalier@entreprise.ma,M0039,Saisie de facture fournisseur,1,2025-11-20,2026-11-14
 ERP_0040,dominique.rey,dominique.rey@entreprise.ma,M0040,Chargé commercial,1,2025-08-30,2026-11-08
@@ -43,10 +43,10 @@ ERP_0041,eugene.gillet,eugene.gillet@entreprise.ma,M0041,Opérateur production,1
 ERP_0042,roger.desousa,roger.desousa@entreprise.ma,M0042,Support technique,1,2025-03-07,2026-11-12
 ERP_0043,luce.marchal,luce.marchal@entreprise.ma,M0043,Gestionnaire RH,1,2024-08-14,2026-11-08
 ERP_0044,isaac.lemaitre,isaac.lemaitre@entreprise.ma,M0044,Support technique,1,2023-06-20,2026-11-26
-ERP_0045,adrienne.lacroix,adrienne.lacroix@entreprise.ma,M0045,Opérateur production,1,2026-01-03,2026-11-29
+ERP_0045,adrienne.lacroix ,adrienne.lacroix@entreprise.ma,M0045,Opérateur production,1,2026-01-03,2026-11-29
 ERP_0046,marguerite.dacosta,marguerite.dacosta@entreprise.ma,M0046,Saisie de facture fournisseur,1,2025-01-28,2026-11-22
-ERP_0047,martine.normand,martine.normand@entreprise.ma,M0047,Saisie de facture fournisseur,1,2022-10-30,2026-11-22
-ERP_0048,madeleine.guerin,madeleine.guerin@entreprise.ma,M0048,Support technique,1,2024-07-07,2026-11-13
+ERP_0047, martine.normand,martine.normand@entreprise.ma,M0047,Saisie de facture fournisseur,1,2022-10-30,2026-11-22
+ERP_0048,Madeleine.guerin,MADELEINE.GUERIN@ENTREPRISE.MA,M0048,Support technique,1,2024-07-07,2026-11-13
 ERP_0049,julie.bousquet,julie.bousquet@entreprise.ma,M0049,Support technique,1,2023-08-24,2026-11-12
 ERP_0050,jean.joubert,jean.joubert@entreprise.ma,M0050,Support technique,1,2023-03-02,2026-11-14
 ERP_0051,nathalie.moulin,nathalie.moulin@entreprise.ma,M0051,Saisie de facture fournisseur,1,2024-02-01,2026-11-26
@@ -55,11 +55,11 @@ ERP_0053,alex.dupuy,alex.dupuy@entreprise.ma,M0053,Saisie de facture fournisseur
 ERP_0054,lucie.lagarde,lucie.lagarde@entreprise.ma,M0054,Saisie de facture fournisseur,1,2024-02-10,2026-11-19
 ERP_0055,frederique.vasseur,frederique.vasseur@entreprise.ma,M0055,Chargé commercial,1,2025-04-17,2026-11-12
 ERP_0056,marianne.germain,marianne.germain@entreprise.ma,M0056,Chargé commercial,1,2024-01-01,2026-11-21
-ERP_0057,zoe.lecoq,zoe.lecoq@entreprise.ma,M0057,Opérateur production,1,2025-12-11,2026-11-04
+ERP_0057,zoe.lecoq ,zoe.lecoq@entreprise.ma,M0057,Opérateur production,1,2025-12-11,2026-11-04
 ERP_0058,philippine.lefevre,philippine.lefevre@entreprise.ma,M0058,Saisie de facture fournisseur,1,2026-01-31,2026-11-12
 ERP_0059,michel.david,michel.david@entreprise.ma,M0059,Chargé commercial,1,2025-01-15,2026-11-16
 ERP_0060,susan.gomes,susan.gomes@entreprise.ma,M0060,Saisie de facture fournisseur,1,2025-03-03,2026-11-17
-ERP_0061,andree.royer,andree.royer@entreprise.ma,M0061,Gestionnaire RH,1,2024-03-29,2026-11-17
+ERP_0061,andree.royer ,andree.royer@entreprise.ma,M0061,Gestionnaire RH,1,2024-03-29,2026-11-17
 ERP_0062,christophe.lecomte,christophe.lecomte@entreprise.ma,M0062,Opérateur production,1,2024-10-07,2026-11-07
 ERP_0063,helene.wagner,helene.wagner@entreprise.ma,M0063,Gestionnaire RH,1,2023-08-22,2026-11-23
 ERP_0064,thomas.lecomte,thomas.lecomte@entreprise.ma,M0064,Opérateur production,1,2026-01-15,2026-11-06
@@ -89,16 +89,16 @@ ERP_0087,michelle.noel,michelle.noel@entreprise.ma,M0087,Chargé commercial,1,20
 ERP_0088,maggie.regnier,maggie.regnier@entreprise.ma,M0088,Saisie de facture fournisseur,1,2023-03-23,2026-11-26
 ERP_0089,odette.dacosta,odette.dacosta@entreprise.ma,M0089,Modification de salaire (paie),1,2025-07-13,2026-11-28
 ERP_0089,odette.dacosta,odette.dacosta@entreprise.ma,M0089,Validation de la paie,1,2025-07-13,2026-11-28
-ERP_0090,pauline.clerc,pauline.clerc@entreprise.ma,M0090,Gestionnaire RH,1,2023-12-16,2026-11-28
-ERP_0091,zacharie.marie,zacharie.marie@entreprise.ma,M0091,Support technique,1,2026-02-22,2026-11-18
+ERP_0090,pauline.clerc ,pauline.clerc@entreprise.ma,M0090,Gestionnaire RH,1,2023-12-16,2026-11-28
+ERP_0091,ZACHARIE.MARIE,zacharie.marie@entreprise.ma,M0091,Support technique,1,2026-02-22,2026-11-18
 ERP_0092,theodore.gay,theodore.gay@entreprise.ma,M0092,Gestionnaire RH,1,2024-12-19,2026-11-26
 ERP_0093,hugues.desousa,hugues.desousa@entreprise.ma,M0093,Support technique,1,2022-11-20,2026-11-25
-ERP_0094,adrien.mace,adrien.mace@entreprise.ma,M0094,Saisie de facture fournisseur,1,2025-05-17,2026-11-16
+ERP_0094,Adrien.mace,adrien.mace@entreprise.ma,M0094,Saisie de facture fournisseur,1,2025-05-17,2026-11-16
 ERP_0095,michelle.charles,michelle.charles@entreprise.ma,M0095,Chargé commercial,1,2024-07-03,2026-10-31
 ERP_0096,constance.ledoux,constance.ledoux@entreprise.ma,M0096,Saisie de facture fournisseur,1,2024-11-14,2026-11-04
-ERP_0097,joseph.guillou,joseph.guillou@entreprise.ma,M0097,Support technique,1,2026-02-24,2026-11-14
+ERP_0097,Joseph.guillou,joseph.guillou@entreprise.ma,M0097,Support technique,1,2026-02-24,2026-11-14
 ERP_0098,franck.toussaint,franck.toussaint@entreprise.ma,M0098,Support technique,1,2023-10-15,2026-11-20
-ERP_0099,theophile.riou,theophile.riou@entreprise.ma,M0099,Chargé commercial,1,2026-03-27,2026-11-23
+ERP_0099,theophile.riou,Theophile.riou@entreprise.ma,M0099,Chargé commercial,1,2026-03-27,2026-11-23
 ERP_0100,corinne.raynaud,corinne.raynaud@entreprise.ma,M0100,Gestionnaire RH,1,2024-10-21,2026-11-27
 ERP_0101,louis.brunet,louis.brunet@entreprise.ma,M0101,Opérateur production,1,2023-07-06,2026-11-08
 ERP_0102,alix.ledoux,alix.ledoux@entreprise.ma,M0102,Gestionnaire RH,1,2026-03-19,2026-11-01
@@ -110,11 +110,11 @@ ERP_0107,alfred.marie,alfred.marie@entreprise.ma,M0107,Opérateur production,1,2
 ERP_0108,agnes.legall,agnes.legall@entreprise.ma,M0108,Saisie de facture fournisseur,1,2025-04-06,2026-11-16
 ERP_0109,olivier.boyer,olivier.boyer@entreprise.ma,M0109,Saisie de facture fournisseur,1,2024-07-07,2026-11-19
 ERP_0110,olivier.duhamel,olivier.duhamel@entreprise.ma,M0110,Chargé commercial,1,2024-09-06,2026-11-20
-ERP_0111,edouard.clement,edouard.clement@entreprise.ma,M0111,Opérateur production,1,2024-02-10,2026-11-20
+ERP_0111,edouard.clement ,edouard.clement@entreprise.ma,M0111,Opérateur production,1,2024-02-10,2026-11-20
 ERP_0112,nath.vallee,nath.vallee@entreprise.ma,M0112,Chargé commercial,1,2025-04-17,2026-11-08
-ERP_0113,sylvie.muller,sylvie.muller@entreprise.ma,M0113,Chargé commercial,1,2022-12-01,2026-11-20
+ERP_0113,sylvie.muller,SYLVIE.MULLER@ENTREPRISE.MA,M0113,Chargé commercial,1,2022-12-01,2026-11-20
 ERP_0114,patricia.rossi,patricia.rossi@entreprise.ma,M0114,Chargé commercial,1,2024-08-30,2026-11-23
-ERP_0115,pauline.marchand,pauline.marchand@entreprise.ma,M0115,Support technique,1,2023-10-05,2026-11-15
+ERP_0115,Pauline.marchand,pauline.marchand@entreprise.ma,M0115,Support technique,1,2023-10-05,2026-11-15
 ERP_0116,gilbert.delmas,gilbert.delmas@entreprise.ma,M0116,Support technique,1,2023-09-18,2026-11-01
 ERP_0117,christelle.dias,christelle.dias@entreprise.ma,M0117,Opérateur production,1,2025-11-22,2026-11-13
 ERP_0118,jacques.aubry,jacques.aubry@entreprise.ma,M0118,Support technique,1,2025-11-04,2026-11-05
@@ -122,18 +122,18 @@ ERP_0119,eleonore.seguin,eleonore.seguin@entreprise.ma,M0119,Support technique,1
 ERP_0120,audrey.lecomte,audrey.lecomte@entreprise.ma,M0120,Chargé commercial,1,2026-03-25,2026-11-22
 ERP_0121,elodie.faivre,elodie.faivre@entreprise.ma,M0121,Opérateur production,1,2023-10-25,2026-11-01
 ERP_0122,nathalie.blot,nathalie.blot@entreprise.ma,M0122,Support technique,1,2024-03-19,2026-11-17
-ERP_0123,luc.delannoy,luc.delannoy@entreprise.ma,M0123,Saisie de facture fournisseur,1,2026-05-03,2026-11-05
-ERP_0124,thierry.alexandre,thierry.alexandre@entreprise.ma,M0124,Opérateur production,1,2025-02-20,2026-11-04
+ERP_0123,luc.delannoy,LUC.DELANNOY@ENTREPRISE.MA,M0123,Saisie de facture fournisseur,1,2026-05-03,2026-11-05
+ERP_0124,Thierry.alexandre,thierry.alexandre@entreprise.ma,M0124,Opérateur production,1,2025-02-20,2026-11-04
 ERP_0125,marguerite.delahaye,marguerite.delahaye@entreprise.ma,M0125,Saisie de facture fournisseur,1,2026-02-01,2026-11-22
 ERP_0126,alix.navarro,alix.navarro@entreprise.ma,M0126,Opérateur production,1,2025-08-14,2026-11-15
 ERP_0127,diane.sauvage,diane.sauvage@entreprise.ma,M0127,Chargé commercial,1,2023-01-11,2026-11-05
-ERP_0128,georges.hoarau,georges.hoarau@entreprise.ma,M0128,Support technique,1,2023-04-18,2026-11-01
-ERP_0129,maurice.andre,maurice.andre@entreprise.ma,M0129,Support technique,1,2023-09-15,2026-11-21
-ERP_0130,yves.lefebvre,yves.lefebvre@entreprise.ma,M0130,Opérateur production,1,2024-10-24,2026-11-05
-ERP_0131,jacqueline.lenoir,jacqueline.lenoir@entreprise.ma,M0131,Chargé commercial,1,2022-11-08,2026-11-21
+ERP_0128,GEORGES.HOARAU,georges.hoarau@entreprise.ma,M0128,Support technique,1,2023-04-18,2026-11-01
+ERP_0129,MAURICE.ANDRE,maurice.andre@entreprise.ma,M0129,Support technique,1,2023-09-15,2026-11-21
+ERP_0130,YVES.LEFEBVRE,yves.lefebvre@entreprise.ma,M0130,Opérateur production,1,2024-10-24,2026-11-05
+ERP_0131,Jacqueline.lenoir,jacqueline.lenoir@entreprise.ma,M0131,Chargé commercial,1,2022-11-08,2026-11-21
 ERP_0132,michel.pruvost,michel.pruvost@entreprise.ma,M0132,Gestionnaire RH,1,2024-10-06,2026-11-21
 ERP_0133,matthieu.robert,matthieu.robert@entreprise.ma,M0133,Support technique,1,2023-05-04,2026-11-25
-ERP_0134,david.neveu,david.neveu@entreprise.ma,M0134,Support technique,1,2024-03-21,2026-11-25
+ERP_0134,david.neveu,David.neveu@entreprise.ma,M0134,Support technique,1,2024-03-21,2026-11-25
 ERP_0135,louise.lopez,louise.lopez@entreprise.ma,M0135,Opérateur production,1,2024-01-16,2026-11-19
 ERP_0136,michel.mercier,michel.mercier@entreprise.ma,M0136,Chargé commercial,1,2024-01-14,2026-11-23
 ERP_0137,arthur.remy,arthur.remy@entreprise.ma,M0137,Opérateur production,1,2023-02-03,2026-11-29
@@ -152,24 +152,24 @@ ERP_0149,aurore.monnier,aurore.monnier@entreprise.ma,M0149,Saisie de facture fou
 ERP_0150,audrey.bouchet,audrey.bouchet@entreprise.ma,M0150,Support technique,1,2026-02-21,2026-11-29
 ERP_0151,chantal.chauveau,chantal.chauveau@entreprise.ma,M0151,Support technique,1,2026-04-03,2026-11-25
 ERP_0152,bernard.maillet,bernard.maillet@entreprise.ma,M0152,Opérateur production,1,2023-09-18,2026-11-26
-ERP_0153,marcelle.imbert,marcelle.imbert@entreprise.ma,M0153,Gestionnaire RH,1,2023-10-05,2026-11-21
+ERP_0153,marcelle.imbert,MARCELLE.IMBERT@ENTREPRISE.MA,M0153,Gestionnaire RH,1,2023-10-05,2026-11-21
 ERP_0154,eugene.bonnet,eugene.bonnet@entreprise.ma,M0154,Saisie de facture fournisseur,1,2022-12-21,2026-11-06
-ERP_0155,anne.petitjean,anne.petitjean@entreprise.ma,M0155,Saisie de facture fournisseur,1,2024-08-15,2026-11-11
+ERP_0155, anne.petitjean,anne.petitjean@entreprise.ma,M0155,Saisie de facture fournisseur,1,2024-08-15,2026-11-11
 ERP_0156,yves.nicolas,yves.nicolas@entreprise.ma,M0156,Chargé commercial,1,2023-02-20,2026-10-31
 ERP_0157,paul.olivier,paul.olivier@entreprise.ma,M0157,Support technique,1,2025-04-03,2026-11-11
 ERP_0158,laurent.regnier,laurent.regnier@entreprise.ma,M0158,Opérateur production,1,2024-09-04,2026-11-08
 ERP_0159,caroline.joly,caroline.joly@entreprise.ma,M0159,Gestionnaire RH,1,2023-03-12,2026-11-28
 ERP_0160,audrey.vidal,audrey.vidal@entreprise.ma,M0160,Gestionnaire RH,1,2024-04-16,2026-11-13
 ERP_0161,roger.pinto,roger.pinto@entreprise.ma,M0161,Saisie de facture fournisseur,0,2024-01-05,2026-10-21
-ERP_0162,paul.sanchez,paul.sanchez@entreprise.ma,M0162,Chargé commercial,1,2024-05-03,2026-11-01
+ERP_0162,PAUL.SANCHEZ,paul.sanchez@entreprise.ma,M0162,Chargé commercial,1,2024-05-03,2026-11-01
 ERP_0163,capucine.dias,capucine.dias@entreprise.ma,M0163,Opérateur production,1,2023-12-05,2026-11-06
-ERP_0164,eugene.girard,eugene.girard@entreprise.ma,M0164,Opérateur production,1,2024-11-07,2026-11-04
+ERP_0164,EUGENE.GIRARD,eugene.girard@entreprise.ma,M0164,Opérateur production,1,2024-11-07,2026-11-04
 ERP_0165,manon.gimenez,manon.gimenez@entreprise.ma,M0165,Opérateur production,1,2023-10-05,2026-11-03
 ERP_0166,virginie.garcia,virginie.garcia@entreprise.ma,M0166,Saisie de facture fournisseur,1,2024-07-23,2026-11-22
-ERP_0167,eric.chretien,eric.chretien@entreprise.ma,M0167,Chargé commercial,1,2023-11-03,2026-11-05
+ERP_0167,ERIC.CHRETIEN,eric.chretien@entreprise.ma,M0167,Chargé commercial,1,2023-11-03,2026-11-05
 ERP_0168,claude.gomez,claude.gomez@entreprise.ma,M0168,Gestionnaire RH,1,2024-06-25,2026-11-14
 ERP_0169,jacques.cordier,jacques.cordier@entreprise.ma,M0169,Gestionnaire RH,1,2023-08-20,2026-11-18
-ERP_0170,claire.leduc,claire.leduc@entreprise.ma,M0170,Gestionnaire RH,1,2024-10-19,2026-11-10
+ERP_0170,CLAIRE.LEDUC,claire.leduc@entreprise.ma,M0170,Gestionnaire RH,1,2024-10-19,2026-11-10
 ERP_0171,marcel.marechal,marcel.marechal@entreprise.ma,M0171,Support technique,1,2023-06-21,2026-11-27
 ERP_0172,charles.gaillard,charles.gaillard@entreprise.ma,M0172,Support technique,1,2024-02-02,2026-11-12
 ERP_0173,alex.bernard,alex.bernard@entreprise.ma,M0173,Chargé commercial,1,2023-09-12,2026-11-07
@@ -179,7 +179,7 @@ ERP_0176,sebastien.briand,sebastien.briand@entreprise.ma,M0176,Gestionnaire RH,1
 ERP_0176,sebastien.briand,sebastien.briand@entreprise.ma,M0176,Saisie de facture fournisseur,1,2023-09-18,2026-11-13
 ERP_0177,marthe.foucher,marthe.foucher@entreprise.ma,M0177,Chargé commercial,1,2023-04-13,2026-11-18
 ERP_0178,sabine.berthelot,sabine.berthelot@entreprise.ma,M0178,Saisie de facture fournisseur,1,2024-08-25,2026-11-22
-ERP_0179,margaud.wagner,margaud.wagner@entreprise.ma,M0179,Opérateur production,1,2025-04-15,2026-11-26
+ERP_0179,Margaud.wagner,margaud.wagner@entreprise.ma,M0179,Opérateur production,1,2025-04-15,2026-11-26
 ERP_0180,claire.meyer,claire.meyer@entreprise.ma,M0180,Chargé commercial,1,2025-04-30,2026-11-23
 ERP_0181,laurent.collet,laurent.collet@entreprise.ma,M0181,Opérateur production,1,2023-01-23,2026-11-13
 ERP_0182,martin.boyer,martin.boyer@entreprise.ma,M0182,Support technique,1,2025-10-21,2026-11-23
@@ -207,7 +207,7 @@ ERP_0202,raymond.martins,raymond.martins@entreprise.ma,M0202,Opérateur producti
 ERP_0203,marguerite.auger,marguerite.auger@entreprise.ma,M0203,Support technique,1,2025-07-13,2026-11-21
 ERP_0204,thomas.dupuis,thomas.dupuis@entreprise.ma,M0204,Gestionnaire RH,1,2026-01-12,2026-11-04
 ERP_0205,remy.delaunay,remy.delaunay@entreprise.ma,M0205,Gestionnaire RH,1,2023-11-27,2026-11-15
-ERP_0206,gilles.leconte,gilles.leconte@entreprise.ma,M0206,Chargé commercial,1,2024-11-03,2026-11-12
+ERP_0206,gilles.leconte,Gilles.leconte@entreprise.ma,M0206,Chargé commercial,1,2024-11-03,2026-11-12
 ERP_0207,madeleine.ribeiro,madeleine.ribeiro@entreprise.ma,M0207,Chargé commercial,1,2025-12-01,2026-11-28
 ERP_0208,celine.gomes,celine.gomes@entreprise.ma,M0208,Saisie de facture fournisseur,1,2022-12-25,2026-11-29
 ERP_0209,odette.legrand,odette.legrand@entreprise.ma,M0209,Gestionnaire RH,1,2023-02-21,2026-11-29
@@ -221,24 +221,24 @@ ERP_0216,daniel.moulin,daniel.moulin@entreprise.ma,M0216,Opérateur production,1
 ERP_0217,alexandrie.jacquet,alexandrie.jacquet@entreprise.ma,M0217,Saisie de facture fournisseur,1,2023-04-29,2026-11-16
 ERP_0218,hugues.navarro,hugues.navarro@entreprise.ma,M0218,Chargé commercial,1,2023-06-18,2026-11-10
 ERP_0219,victoire.devaux,victoire.devaux@entreprise.ma,M0219,Opérateur production,1,2026-01-29,2026-11-21
-ERP_0220,maryse.hernandez,maryse.hernandez@entreprise.ma,M0220,Chargé commercial,1,2024-10-02,2026-11-01
+ERP_0220,maryse.hernandez, maryse.hernandez@entreprise.ma,M0220,Chargé commercial,1,2024-10-02,2026-11-01
 ERP_0221,juliette.guibert,juliette.guibert@entreprise.ma,M0221,Support technique,1,2026-03-16,2026-11-10
 ERP_0222,eleonore.petit,eleonore.petit@entreprise.ma,M0222,Saisie de facture fournisseur,1,2025-06-24,2026-11-12
 ERP_0223,margot.lenoir,margot.lenoir@entreprise.ma,M0223,Saisie de facture fournisseur,1,2024-01-30,2026-11-22
 ERP_0224,theophile.dupre,theophile.dupre@entreprise.ma,M0224,Support technique,1,2025-09-16,2026-11-03
 ERP_0225,francois.lucas,francois.lucas@entreprise.ma,M0225,Gestionnaire RH,1,2024-09-24,2026-11-07
 ERP_0226,remy.ferreira,remy.ferreira@entreprise.ma,M0226,Chargé commercial,0,2023-08-30,2026-08-31
-ERP_0227,franck.bernier,franck.bernier@entreprise.ma,M0227,Opérateur production,1,2024-03-20,2026-10-31
+ERP_0227,franck.bernier,FRANCK.BERNIER@ENTREPRISE.MA,M0227,Opérateur production,1,2024-03-20,2026-10-31
 ERP_0228,francoise.meyer,francoise.meyer@entreprise.ma,M0228,Gestionnaire RH,1,2025-08-08,2026-11-27
-ERP_0229,richard.carre,richard.carre@entreprise.ma,M0229,Opérateur production,1,2024-06-17,2026-11-04
+ERP_0229,richard.carre,RICHARD.CARRE@ENTREPRISE.MA,M0229,Opérateur production,1,2024-06-17,2026-11-04
 ERP_0230,josette.lacroix,josette.lacroix@entreprise.ma,M0230,Gestionnaire RH,1,2026-05-09,2026-11-06
 ERP_0231,michelle.legoff,michelle.legoff@entreprise.ma,M0231,Chargé commercial,1,2025-07-14,2026-11-12
 ERP_0232,lucas.torres,lucas.torres@entreprise.ma,M0232,Opérateur production,1,2024-07-03,2026-11-05
 ERP_0233,luce.aubry,luce.aubry@entreprise.ma,M0233,Support technique,1,2023-10-25,2026-11-19
-ERP_0234,corinne.camus,corinne.camus@entreprise.ma,M0234,Support technique,1,2025-01-10,2026-11-17
-ERP_0235,philippe.roux,philippe.roux@entreprise.ma,M0235,Chargé commercial,1,2026-02-14,2026-11-06
+ERP_0234,corinne.camus, corinne.camus@entreprise.ma,M0234,Support technique,1,2025-01-10,2026-11-17
+ERP_0235,philippe.roux,philippe.roux@entreprise.ma ,M0235,Chargé commercial,1,2026-02-14,2026-11-06
 ERP_0236,eric.couturier,eric.couturier@entreprise.ma,M0236,Support technique,1,2024-03-15,2026-11-04
-ERP_0236,eric.couturier,eric.couturier@entreprise.ma,M0236,Opérateur production,1,2024-03-15,2026-11-04
+ERP_0236, eric.couturier,eric.couturier@entreprise.ma,M0236,Opérateur production,1,2024-03-15,2026-11-04
 ERP_0237,audrey.baron,audrey.baron@entreprise.ma,M0237,Opérateur production,1,2026-02-28,2026-11-13
 ERP_0238,benjamin.bernard,benjamin.bernard@entreprise.ma,M0238,Chargé commercial,1,2025-10-21,2026-11-02
 ERP_0239,xavier.pires,xavier.pires@entreprise.ma,M0239,Saisie de facture fournisseur,1,2023-06-02,2026-11-15
@@ -248,7 +248,7 @@ ERP_0242,nicole.pichon,nicole.pichon@entreprise.ma,M0242,Opérateur production,1
 ERP_0243,francoise.munoz,francoise.munoz@entreprise.ma,M0243,Chargé commercial,1,2024-08-04,2026-11-07
 ERP_0244,aurelie.guilbert,aurelie.guilbert@entreprise.ma,M0244,Gestionnaire RH,1,2022-11-27,2026-11-22
 ERP_0245,alain.marie,alain.marie@entreprise.ma,M0245,Saisie de facture fournisseur,1,2026-11-10,2026-11-26
-ERP_0246,denis.blot,denis.blot@entreprise.ma,M0246,Saisie de facture fournisseur,1,2025-06-08,2026-11-20
+ERP_0246,denis.blot,DENIS.BLOT@ENTREPRISE.MA,M0246,Saisie de facture fournisseur,1,2025-06-08,2026-11-20
 ERP_0247,henri.morvan,henri.morvan@entreprise.ma,M0247,Gestionnaire RH,1,2024-07-19,2026-11-28
 ERP_0248,auguste.lemaitre,auguste.lemaitre@entreprise.ma,M0248,Support technique,1,2024-04-07,2026-11-25
 ERP_0249,isabelle.courtois,isabelle.courtois@entreprise.ma,M0249,Support technique,1,2024-01-22,2026-11-08
@@ -260,7 +260,7 @@ ERP_0254,agathe.lacroix,agathe.lacroix@entreprise.ma,M0254,Chargé commercial,1,
 ERP_0255,maggie.menard,maggie.menard@entreprise.ma,M0255,Chargé commercial,1,2023-01-27,2026-11-09
 ERP_0256,margot.henry,margot.henry@entreprise.ma,M0256,Support technique,1,2023-10-22,2026-11-20
 ERP_0257,adrienne.valette,adrienne.valette@entreprise.ma,M0257,Chargé commercial,0,2023-08-29,2026-10-03
-ERP_0258,gabrielle.cordier,gabrielle.cordier@entreprise.ma,M0258,Gestionnaire RH,1,2023-02-22,2026-11-07
+ERP_0258,GABRIELLE.CORDIER,gabrielle.cordier@entreprise.ma,M0258,Gestionnaire RH,1,2023-02-22,2026-11-07
 ERP_0259,laure.bouvet,laure.bouvet@entreprise.ma,M0259,Opérateur production,1,2024-02-24,2026-11-29
 ERP_0260,honore.gomez,honore.gomez@entreprise.ma,M0260,Chargé commercial,1,2026-02-03,2026-11-10
 ERP_0261,isaac.schmitt,isaac.schmitt@entreprise.ma,M0261,Gestionnaire RH,1,2025-01-28,2026-11-04
@@ -271,7 +271,7 @@ ERP_0265,suzanne.laroche,suzanne.laroche@entreprise.ma,M0265,Gestionnaire RH,1,2
 ERP_0266,nathalie.menard,nathalie.menard@entreprise.ma,M0266,Opérateur production,1,2025-05-20,2026-11-25
 ERP_0267,rene.leroux,rene.leroux@entreprise.ma,M0267,Gestionnaire RH,1,2023-05-23,2026-10-31
 ERP_0268,simone.boutin,simone.boutin@entreprise.ma,M0268,Chargé commercial,1,2024-12-04,2026-11-03
-ERP_0269,franck.weber,franck.weber@entreprise.ma,M0269,Chargé commercial,1,2024-06-20,2026-11-26
+ERP_0269,franck.weber,franck.weber@entreprise.ma ,M0269,Chargé commercial,1,2024-06-20,2026-11-26
 ERP_0270,auguste.lelievre,auguste.lelievre@entreprise.ma,M0270,Création fournisseur,1,2025-07-30,2026-11-22
 ERP_0270,auguste.lelievre,auguste.lelievre@entreprise.ma,M0270,Ordonnancement / paiement,1,2025-07-30,2026-11-22
 ERP_0271,matthieu.bourgeois,matthieu.bourgeois@entreprise.ma,M0271,Saisie de facture fournisseur,1,2025-11-11,2026-11-17
@@ -287,33 +287,33 @@ ERP_0280,adele.clerc,adele.clerc@entreprise.ma,M0280,Support technique,1,2023-05
 ERP_0281,danielle.alexandre,danielle.alexandre@entreprise.ma,M0281,Opérateur production,1,2025-10-24,2026-11-14
 ERP_0282,margaret.regnier,margaret.regnier@entreprise.ma,M0282,Gestionnaire RH,1,2024-10-19,2026-11-07
 ERP_0283,vincent.leroy,vincent.leroy@entreprise.ma,M0283,Gestionnaire RH,1,2023-11-18,2026-11-22
-ERP_0284,gabriel.bertin,gabriel.bertin@entreprise.ma,M0284,Gestionnaire RH,1,2024-04-22,2026-11-01
+ERP_0284,gabriel.bertin, gabriel.bertin@entreprise.ma,M0284,Gestionnaire RH,1,2024-04-22,2026-11-01
 ERP_0285,joseph.blin,joseph.blin@entreprise.ma,M0285,Saisie de facture fournisseur,1,2024-02-19,2026-11-23
 ERP_0286,remy.morel,remy.morel@entreprise.ma,M0286,Opérateur production,1,2025-11-08,2026-11-23
 ERP_0287,franck.godard,franck.godard@entreprise.ma,M0287,Support technique,1,2026-01-31,2026-11-19
 ERP_0288,bernadette.barre,bernadette.barre@entreprise.ma,M0288,Opérateur production,1,2023-03-15,2026-06-03
 ERP_0289,nathalie.bouvier,nathalie.bouvier@entreprise.ma,M0289,Support technique,1,2023-01-30,2026-11-03
 ERP_0290,bernadette.seguin,bernadette.seguin@entreprise.ma,M0290,Opérateur production,1,2025-07-16,2026-11-01
-ERP_0291,danielle.ferreira,danielle.ferreira@entreprise.ma,M0291,Support technique,1,2024-10-24,2026-11-25
+ERP_0291,danielle.ferreira ,danielle.ferreira@entreprise.ma,M0291,Support technique,1,2024-10-24,2026-11-25
 ERP_0292,alice.verdier,alice.verdier@entreprise.ma,M0292,Saisie de facture fournisseur,1,2024-12-17,2026-11-24
-ERP_0293,laurent.adam,laurent.adam@entreprise.ma,M0293,Gestionnaire RH,1,2026-03-23,2026-11-29
+ERP_0293,laurent.adam,laurent.adam@entreprise.ma ,M0293,Gestionnaire RH,1,2026-03-23,2026-11-29
 ERP_0294,benjamin.neveu,benjamin.neveu@entreprise.ma,M0294,Support technique,1,2023-01-25,2026-11-29
 ERP_0295,bernadette.martin,bernadette.martin@entreprise.ma,M0295,Chargé commercial,1,2026-01-27,2026-11-06
 ERP_0296,dorothee.tanguy,dorothee.tanguy@entreprise.ma,M0296,Gestionnaire RH,1,2026-01-04,2026-11-15
 ERP_0297,marianne.fouquet,marianne.fouquet@entreprise.ma,M0297,Opérateur production,1,2023-11-01,2026-11-22
-ERP_0298,nicole.gallet,nicole.gallet@entreprise.ma,M0298,Saisie de facture fournisseur,1,2023-06-12,2026-11-15
-ERP_0299,marguerite.pierre,marguerite.pierre@entreprise.ma,M0299,Chargé commercial,1,2023-09-07,2026-11-17
+ERP_0298,nicole.gallet,NICOLE.GALLET@ENTREPRISE.MA,M0298,Saisie de facture fournisseur,1,2023-06-12,2026-11-15
+ERP_0299,marguerite.pierre ,marguerite.pierre@entreprise.ma,M0299,Chargé commercial,1,2023-09-07,2026-11-17
 ERP_0300,aimee.perret,aimee.perret@entreprise.ma,M0300,Chargé commercial,1,2023-08-14,2026-10-31
 ERP_0301,daniel.chartier,daniel.chartier@entreprise.ma,M0301,Support technique,1,2025-11-30,2026-11-10
 ERP_0302,vincent.ferrand,vincent.ferrand@entreprise.ma,M0302,Opérateur production,1,2025-08-29,2026-11-10
-ERP_0303,thomas.dupre,thomas.dupre@entreprise.ma,M0303,Opérateur production,1,2024-07-18,2026-11-10
+ERP_0303,thomas.dupre,THOMAS.DUPRE@ENTREPRISE.MA,M0303,Opérateur production,1,2024-07-18,2026-11-10
 ERP_0304,claude.denis,claude.denis@entreprise.ma,M0304,Chargé commercial,1,2023-10-28,2026-11-10
 ERP_0305,michelle.ribeiro,michelle.ribeiro@entreprise.ma,M0305,Opérateur production,1,2025-09-22,2026-11-09
-ERP_0306,corinne.ruiz,corinne.ruiz@entreprise.ma,M0306,Support technique,1,2025-02-28,2026-11-15
+ERP_0306,corinne.ruiz,CORINNE.RUIZ@ENTREPRISE.MA,M0306,Support technique,1,2025-02-28,2026-11-15
 ERP_0307,margot.lejeune,margot.lejeune@entreprise.ma,M0307,Chargé commercial,1,2024-06-19,2026-11-15
 ERP_0308,victor.antoine,victor.antoine@entreprise.ma,M0308,Gestionnaire RH,1,2025-11-01,2026-11-16
 ERP_0309,marthe.collet,marthe.collet@entreprise.ma,M0309,Chargé commercial,1,2024-04-08,2026-11-08
-ERP_0310,francoise.rodriguez,francoise.rodriguez@entreprise.ma,M0310,Saisie de facture fournisseur,1,2025-11-09,2026-11-27
+ERP_0310,francoise.rodriguez ,francoise.rodriguez@entreprise.ma,M0310,Saisie de facture fournisseur,1,2025-11-09,2026-11-27
 ERP_0311,leon.deoliveira,leon.deoliveira@entreprise.ma,M0311,Gestionnaire RH,1,2025-10-29,2026-11-06
 ERP_0312,margot.gillet,margot.gillet@entreprise.ma,M0312,Opérateur production,1,2023-04-01,2026-11-11
 ERP_0313,margaret.bouvet,margaret.bouvet@entreprise.ma,M0313,Chargé commercial,1,2024-07-08,2026-11-26
@@ -335,7 +335,7 @@ ERP_0328,emile.jacquet,emile.jacquet@entreprise.ma,M0328,Chargé commercial,1,20
 ERP_0329,denise.dupre,denise.dupre@entreprise.ma,M0329,Gestionnaire RH,1,2022-12-18,2026-11-16
 ERP_0330,luce.legendre,luce.legendre@entreprise.ma,M0330,Chargé commercial,1,2023-06-30,2026-11-18
 ERP_0331,xavier.morin,xavier.morin@entreprise.ma,M0331,Opérateur production,1,2024-10-11,2026-11-08
-ERP_0332,therese.hamel,therese.hamel@entreprise.ma,M0332,Saisie de facture fournisseur,1,2023-05-31,2026-11-20
+ERP_0332,therese.hamel, therese.hamel@entreprise.ma,M0332,Saisie de facture fournisseur,1,2023-05-31,2026-11-20
 ERP_0333,noel.maillet,noel.maillet@entreprise.ma,M0333,Saisie de facture fournisseur,1,2024-02-25,2026-11-28
 ERP_0334,thierry.jean,thierry.jean@entreprise.ma,M0334,Support technique,1,2024-09-04,2026-11-05
 ERP_0335,susan.philippe,susan.philippe@entreprise.ma,M0335,Saisie de facture fournisseur,1,2024-09-29,2026-11-26
@@ -346,10 +346,10 @@ ERP_0339,claude.lecoq,claude.lecoq@entreprise.ma,M0339,Saisie de facture fournis
 ERP_0340,david.pineau,david.pineau@entreprise.ma,M0340,Chargé commercial,1,2026-07-03,2026-11-11
 ERP_0341,arnaude.lombard,arnaude.lombard@entreprise.ma,M0341,Saisie de facture fournisseur,1,2024-09-29,2026-11-17
 ERP_0342,hortense.leclercq,hortense.leclercq@entreprise.ma,M0342,Chargé commercial,1,2025-05-28,2026-11-10
-ERP_0343,michelle.grenier,michelle.grenier@entreprise.ma,M0343,Saisie de facture fournisseur,1,2025-11-15,2026-11-02
+ERP_0343,michelle.grenier ,michelle.grenier@entreprise.ma,M0343,Saisie de facture fournisseur,1,2025-11-15,2026-11-02
 ERP_0344,alice.costa,alice.costa@entreprise.ma,M0344,Opérateur production,1,2023-12-04,2026-11-17
 ERP_0345,andree.berger,andree.berger@entreprise.ma,M0345,Gestionnaire RH,1,2024-02-24,2026-11-20
-ERP_0346,william.begue,william.begue@entreprise.ma,M0346,Saisie de facture fournisseur,1,2024-07-01,2026-11-24
+ERP_0346,william.begue,william.begue@entreprise.ma ,M0346,Saisie de facture fournisseur,1,2024-07-01,2026-11-24
 ERP_0347,marie.thomas,marie.thomas@entreprise.ma,M0347,Support technique,1,2022-10-26,2026-11-13
 ERP_0347,marie.thomas,marie.thomas@entreprise.ma,M0347,Administrateur systeme,1,2022-10-26,2026-11-13
 ERP_0348,odette.pires,odette.pires@entreprise.ma,M0348,Support technique,1,2024-05-29,2026-11-06
@@ -359,7 +359,7 @@ ERP_0351,joseph.grenier,joseph.grenier@entreprise.ma,M0351,Opérateur production
 ERP_0352,diane.barthelemy,diane.barthelemy@entreprise.ma,M0352,Opérateur production,1,2023-11-07,2026-10-31
 ERP_0353,benoit.pascal,benoit.pascal@entreprise.ma,M0353,Gestionnaire RH,1,2022-11-12,2026-11-02
 ERP_0354,paul.riviere,paul.riviere@entreprise.ma,M0354,Chargé commercial,1,2023-11-26,2026-10-23
-ERP_0355,cecile.lucas,cecile.lucas@entreprise.ma,M0355,Gestionnaire RH,1,2024-10-29,2026-11-28
+ERP_0355,CECILE.LUCAS,cecile.lucas@entreprise.ma,M0355,Gestionnaire RH,1,2024-10-29,2026-11-28
 ERP_0356,suzanne.barthelemy,suzanne.barthelemy@entreprise.ma,M0356,Saisie de facture fournisseur,1,2024-08-17,2026-11-15
 ERP_0357,margot.laporte,margot.laporte@entreprise.ma,M0357,Saisie de facture fournisseur,1,2024-04-19,2026-11-20
 ERP_0358,gabrielle.valentin,gabrielle.valentin@entreprise.ma,M0358,Opérateur production,1,2025-11-11,2026-11-10
@@ -374,8 +374,12 @@ ERP_0366,catherine.poirier,catherine.poirier@entreprise.ma,M0366,Saisie de factu
 ERP_0367,odette.hoarau,odette.hoarau@entreprise.ma,M0367,Saisie de facture fournisseur,1,2024-06-28,2026-11-19
 ERP_0368,zoe.diaz,zoe.diaz@entreprise.ma,M0368,Opérateur production,1,2024-03-14,2026-11-21
 ERP_0369,robert.gosselin,robert.gosselin@entreprise.ma,M0369,Support technique,1,2024-07-01,2026-11-11
-ERP_0370,renee.dijoux,renee.dijoux@entreprise.ma,M0370,Chargé commercial,1,2024-08-17,2026-11-07
-ERP_0371,claire.toussaint,claire.toussaint@entreprise.ma,M0371,Gestionnaire RH,1,2023-01-12,2026-11-27
+ERP_0370,renee.dijoux,renee.dijoux@entreprise.ma,M0370,Opérateur production,1,2024-08-17,2026-11-07
+ERP_0370,renee.dijoux,renee.dijoux@entreprise.ma,M0370,Planification production,1,2024-08-17,2026-11-07
+ERP_0370,renee.dijoux,renee.dijoux@entreprise.ma,M0370,Suivi des stocks,1,2024-08-17,2026-11-07
+ERP_0370,renee.dijoux,renee.dijoux@entreprise.ma,M0370,Contrôle qualité,1,2024-08-17,2026-11-07
+ERP_0370,renee.dijoux,renee.dijoux@entreprise.ma,M0370,Gestion de maintenance,1,2024-08-17,2026-11-07
+ERP_0371,claire.toussaint,Claire.toussaint@entreprise.ma,M0371,Gestionnaire RH,1,2023-01-12,2026-11-27
 ERP_0372,olivier.paris,olivier.paris@entreprise.ma,M0372,Opérateur production,1,2024-07-11,2026-11-25
 ERP_0373,brigitte.garnier,brigitte.garnier@entreprise.ma,M0373,Saisie de facture fournisseur,1,2026-07-23,2026-11-18
 ERP_0374,michele.renault,michele.renault@entreprise.ma,M0374,Gestionnaire RH,1,2024-08-20,2026-11-23
@@ -385,7 +389,7 @@ ERP_0377,elodie.faure,elodie.faure@entreprise.ma,M0377,Opérateur production,1,2
 ERP_0378,guillaume.fernandes,guillaume.fernandes@entreprise.ma,M0378,Opérateur production,1,2024-06-24,2026-11-05
 ERP_0379,nicolas.jacob,nicolas.jacob@entreprise.ma,M0379,Support technique,1,2023-01-07,2026-11-25
 ERP_0380,marine.brunet,marine.brunet@entreprise.ma,M0380,Support technique,1,2022-11-12,2026-11-01
-ERP_0381,maryse.benoit,maryse.benoit@entreprise.ma,M0381,Gestionnaire RH,1,2023-11-30,2026-11-16
+ERP_0381,maryse.benoit,Maryse.benoit@entreprise.ma,M0381,Gestionnaire RH,1,2023-11-30,2026-11-16
 ERP_0382,christophe.legros,christophe.legros@entreprise.ma,M0382,Chargé commercial,1,2023-11-17,2026-11-20
 ERP_0383,anouk.remy,anouk.remy@entreprise.ma,M0383,Chargé commercial,1,2023-05-17,2026-11-20
 ERP_0384,elodie.turpin,elodie.turpin@entreprise.ma,M0384,Chargé commercial,1,2024-04-21,2026-11-11
@@ -394,7 +398,7 @@ ERP_0386,lucas.deoliveira,lucas.deoliveira@entreprise.ma,M0386,Support technique
 ERP_0387,amelie.pires,amelie.pires@entreprise.ma,M0387,Saisie de facture fournisseur,1,2025-08-04,2026-11-21
 ERP_0388,isabelle.grenier,isabelle.grenier@entreprise.ma,M0388,Opérateur production,1,2023-09-03,2026-11-18
 ERP_0389,alphonse.salmon,alphonse.salmon@entreprise.ma,M0389,Gestionnaire RH,1,2023-06-23,2026-11-26
-ERP_0390,hortense.gillet,hortense.gillet@entreprise.ma,M0390,Opérateur production,1,2025-06-20,2026-11-15
+ERP_0390,Hortense.gillet,hortense.gillet@entreprise.ma,M0390,Opérateur production,1,2025-06-20,2026-11-15
 ERP_0391,christiane.robert,christiane.robert@entreprise.ma,M0391,Support technique,1,2023-12-01,2026-10-31
 ERP_0392,adrienne.leger,adrienne.leger@entreprise.ma,M0392,Chargé commercial,1,2024-05-29,2026-11-29
 ERP_0393,odette.perrier,odette.perrier@entreprise.ma,M0393,Support technique,1,2024-02-23,2026-11-18
@@ -402,12 +406,12 @@ ERP_0394,dominique.humbert,dominique.humbert@entreprise.ma,M0394,Saisie de factu
 ERP_0395,elise.letellier,elise.letellier@entreprise.ma,M0395,Gestionnaire RH,1,2025-10-24,2026-11-07
 ERP_0396,nathalie.morvan,nathalie.morvan@entreprise.ma,M0396,Support technique,1,2025-08-06,2026-11-20
 ERP_0397,susanne.marion,susanne.marion@entreprise.ma,M0397,Saisie de facture fournisseur,0,2023-09-27,2026-11-12
-ERP_0398,matthieu.coulon,matthieu.coulon@entreprise.ma,M0398,Support technique,1,2026-04-06,2026-11-23
+ERP_0398,matthieu.coulon,Matthieu.coulon@entreprise.ma,M0398,Support technique,1,2026-04-06,2026-11-23
 ERP_0399,matthieu.maillard,matthieu.maillard@entreprise.ma,M0399,Saisie de facture fournisseur,1,2022-12-15,2026-11-16
 ERP_0400,bernadette.vallee,bernadette.vallee@entreprise.ma,M0400,Saisie de facture fournisseur,1,2025-01-13,2026-11-26
 ERP_0401,antoine.perrier,antoine.perrier@entreprise.ma,M0401,Opérateur production,1,2024-01-06,2026-11-04
 ERP_0402,yves.laroche,yves.laroche@entreprise.ma,M0402,Chargé commercial,1,2026-01-06,2026-11-03
-ERP_0403,margaret.lebon,margaret.lebon@entreprise.ma,M0403,Support technique,1,2022-10-28,2026-11-11
+ERP_0403,margaret.lebon,MARGARET.LEBON@ENTREPRISE.MA,M0403,Support technique,1,2022-10-28,2026-11-11
 ERP_0404,monique.gaillard,monique.gaillard@entreprise.ma,M0404,Saisie de facture fournisseur,1,2025-07-24,2026-11-16
 ERP_0405,zoe.bigot,zoe.bigot@entreprise.ma,M0405,Chargé commercial,1,2024-05-22,2026-11-11
 ERP_0406,gilbert.loiseau,gilbert.loiseau@entreprise.ma,M0406,Saisie de facture fournisseur,1,2025-11-20,2026-11-18
@@ -416,18 +420,18 @@ ERP_0408,anais.allain,anais.allain@entreprise.ma,M0408,Chargé commercial,1,2026
 ERP_0409,genevieve.dupre,genevieve.dupre@entreprise.ma,M0409,Saisie de facture fournisseur,1,2024-03-13,2026-11-21
 ERP_0410,andre.perez,andre.perez@entreprise.ma,M0410,Saisie de facture fournisseur,1,2025-12-27,2026-11-22
 ERP_0411,lucy.gilbert,lucy.gilbert@entreprise.ma,M0411,Gestionnaire RH,1,2024-07-03,2026-11-28
-ERP_0412,gregoire.pinto,gregoire.pinto@entreprise.ma,M0412,Chargé commercial,1,2025-05-21,2026-11-05
+ERP_0412,luce.legendre2,LUCE.LEGENDRE2@ENTREPRISE.MA,M0412,Chargé commercial,1,2025-05-21,2026-11-05
 ERP_0413,jules.girard,jules.girard@entreprise.ma,M0413,Support technique,1,2022-10-29,2026-11-04
-ERP_0414,raymond.gillet,raymond.gillet@entreprise.ma,M0414,Support technique,1,2023-10-20,2026-11-20
+ERP_0414,raymond.gillet,raymond.gillet@entreprise.ma ,M0414,Support technique,1,2023-10-20,2026-11-20
 ERP_0415,victor.lecomte,victor.lecomte@entreprise.ma,M0415,Gestionnaire RH,1,2025-04-01,2026-11-28
 ERP_0416,cecile.millet,cecile.millet@entreprise.ma,M0416,Opérateur production,1,2023-06-24,2026-11-03
 ERP_0417,yves.samson,yves.samson@entreprise.ma,M0417,Support technique,1,2024-12-12,2026-11-05
 ERP_0418,alex.lopes,alex.lopes@entreprise.ma,M0418,Saisie de facture fournisseur,1,2024-05-13,2026-11-05
 ERP_0419,odette.deoliveira,odette.deoliveira@entreprise.ma,M0419,Gestionnaire RH,1,2024-07-04,2026-11-26
 ERP_0420,philippe.faure,philippe.faure@entreprise.ma,M0420,Chargé commercial,1,2024-02-15,2026-11-15
-ERP_0421,charlotte.moreau,charlotte.moreau@entreprise.ma,M0421,Chargé commercial,1,2025-04-27,2026-11-07
+ERP_0421,charlotte.moreau ,charlotte.moreau@entreprise.ma,M0421,Chargé commercial,1,2025-04-27,2026-11-07
 ERP_0422,oceane.gimenez,oceane.gimenez@entreprise.ma,M0422,Saisie de facture fournisseur,1,2023-06-16,2026-11-04
-ERP_0423,bernard.marty,bernard.marty@entreprise.ma,M0423,Opérateur production,1,2023-12-27,2026-11-16
+ERP_0423,Bernard.marty,bernard.marty@entreprise.ma,M0423,Opérateur production,1,2023-12-27,2026-11-16
 ERP_0424,maurice.delahaye,maurice.delahaye@entreprise.ma,M0424,Saisie de facture fournisseur,1,2023-04-23,2026-11-19
 ERP_0425,daniel.valette,daniel.valette@entreprise.ma,M0425,Gestionnaire RH,1,2024-07-12,2026-11-20
 ERP_0426,manon.fournier,manon.fournier@entreprise.ma,M0426,Support technique,1,2022-12-27,2026-11-16
@@ -435,10 +439,10 @@ ERP_0427,olivie.martinez,olivie.martinez@entreprise.ma,M0427,Saisie de facture f
 ERP_0428,paul.bourgeois,paul.bourgeois@entreprise.ma,M0428,Gestionnaire RH,1,2024-05-22,2026-11-16
 ERP_0429,virginie.lefebvre,virginie.lefebvre@entreprise.ma,M0429,Chargé commercial,1,2025-12-12,2026-11-09
 ERP_0430,laurence.brunet,laurence.brunet@entreprise.ma,M0430,Support technique,1,2023-06-29,2026-11-06
-ERP_0431,olivier.marchand,olivier.marchand@entreprise.ma,M0431,Chargé commercial,1,2025-07-26,2026-11-10
+ERP_0431,olivier.marchand,Olivier.marchand@entreprise.ma,M0431,Chargé commercial,1,2025-07-26,2026-11-10
 ERP_0432,christelle.laroche,christelle.laroche@entreprise.ma,M0432,Gestionnaire RH,1,2025-08-29,2026-11-22
-ERP_0433,gabriel.thibault,gabriel.thibault@entreprise.ma,M0433,Opérateur production,1,2024-03-21,2026-11-28
-ERP_0434,martin.turpin,martin.turpin@entreprise.ma,M0434,Chargé commercial,1,2023-11-05,2026-11-18
+ERP_0433,GABRIEL.THIBAULT,gabriel.thibault@entreprise.ma,M0433,Opérateur production,1,2024-03-21,2026-11-28
+ERP_0434,MARTIN.TURPIN,martin.turpin@entreprise.ma,M0434,Chargé commercial,1,2023-11-05,2026-11-18
 ERP_0435,martine.boucher,martine.boucher@entreprise.ma,M0435,Gestionnaire RH,1,2026-07-31,2026-11-13
 ERP_0436,pauline.tessier,pauline.tessier@entreprise.ma,M0436,Support technique,1,2024-08-09,2026-11-21
 ERP_0437,jacques.seguin,jacques.seguin@entreprise.ma,M0437,Chargé commercial,1,2026-03-22,2026-11-24
@@ -446,15 +450,20 @@ ERP_0438,julie.letellier,julie.letellier@entreprise.ma,M0438,Gestionnaire RH,1,2
 ERP_0439,michelle.noel2,michelle.noel2@entreprise.ma,M0439,Chargé commercial,1,2025-03-01,2026-11-20
 ERP_0440,renee.goncalves,renee.goncalves@entreprise.ma,M0440,Saisie de facture fournisseur,1,2025-09-05,2026-11-02
 ERP_0441,thierry.nicolas,thierry.nicolas@entreprise.ma,M0441,Chargé commercial,1,2025-05-26,2026-11-07
-ERP_0442,ines.michel,ines.michel@entreprise.ma,M0442,Saisie de facture fournisseur,1,2024-07-29,2026-11-18
+ERP_0442,ines.michel,Ines.michel@entreprise.ma,M0442,Saisie de facture fournisseur,1,2024-07-29,2026-11-18
 ERP_0443,thierry.bruneau,thierry.bruneau@entreprise.ma,M0443,Gestionnaire RH,1,2023-04-30,2026-11-01
 ERP_0444,margaret.mallet,margaret.mallet@entreprise.ma,M0444,Opérateur production,1,2025-05-23,2026-11-18
-ERP_0445,anastasie.auger,anastasie.auger@entreprise.ma,M0445,Support technique,1,2025-09-08,2026-11-04
-ERP_0446,louis.sanchez,louis.sanchez@entreprise.ma,M0446,Opérateur production,1,2023-08-07,2026-11-18
+ERP_0445,anastasie.auger,anastasie.auger@entreprise.ma,M0445,Chargé commercial,1,2025-09-08,2026-11-04
+ERP_0445,anastasie.auger,anastasie.auger@entreprise.ma,M0445,Suivi clients,1,2025-09-08,2026-11-04
+ERP_0445,anastasie.auger,anastasie.auger@entreprise.ma,M0445,Gestion des devis,1,2025-09-08,2026-11-04
+ERP_0445,anastasie.auger,anastasie.auger@entreprise.ma,M0445,Suivi des commandes clients,1,2025-09-08,2026-11-04
+ERP_0445,anastasie.auger ,anastasie.auger@entreprise.ma,M0445,Reporting ventes,1,2025-09-08,2026-11-04
+ERP_0445,anastasie.auger, anastasie.auger@entreprise.ma,M0445,Gestion des prospects,1,2025-09-08,2026-11-04
+ERP_0446,louis.sanchez,Louis.sanchez@entreprise.ma,M0446,Opérateur production,1,2023-08-07,2026-11-18
 ERP_0447,jeanne.blot,jeanne.blot@entreprise.ma,M0447,Opérateur production,1,2026-08-01,2026-11-04
 ERP_0448,veronique.techer2,veronique.techer2@entreprise.ma,M0448,Saisie de facture fournisseur,1,2022-12-08,2026-11-27
 ERP_0449,patrick.henry,patrick.henry@entreprise.ma,M0449,Chargé commercial,1,2024-02-19,2026-11-06
-ERP_0450,marthe.leleu,marthe.leleu@entreprise.ma,M0450,Saisie de facture fournisseur,1,2024-01-27,2026-11-11
+ERP_0450,MARTHE.LELEU,marthe.leleu@entreprise.ma,M0450,Saisie de facture fournisseur,1,2024-01-27,2026-11-11
 ERP_0451,thibaut.pottier,thibaut.pottier@entreprise.ma,M0451,Chargé commercial,1,2024-08-03,2026-11-27
 ERP_0452,josephine.mathieu,josephine.mathieu@entreprise.ma,M0452,Opérateur production,1,2023-06-20,2026-11-25
 ERP_0453,stephanie.moreno,stephanie.moreno@entreprise.ma,M0453,Support technique,1,2023-01-27,2026-11-05
@@ -475,15 +484,15 @@ ERP_0467,nath.barbe,nath.barbe@entreprise.ma,M0467,Saisie de facture fournisseur
 ERP_0468,manon.dupuy,manon.dupuy@entreprise.ma,M0468,Chargé commercial,1,2023-11-26,2026-11-14
 ERP_0468,manon.dupuy,manon.dupuy@entreprise.ma,M0468,Saisie de facture fournisseur,1,2023-11-26,2026-11-14
 ERP_0469,laetitia.tanguy,laetitia.tanguy@entreprise.ma,M0469,Gestionnaire RH,1,2024-06-17,2026-11-25
-ERP_0470,philippine.guillet,philippine.guillet@entreprise.ma,M0470,Gestionnaire RH,1,2024-06-06,2026-11-25
-ERP_0471,chantal.nguyen,chantal.nguyen@entreprise.ma,M0471,Saisie de facture fournisseur,1,2024-07-30,2026-11-15
+ERP_0470,philippine.guillet,PHILIPPINE.GUILLET@ENTREPRISE.MA,M0470,Gestionnaire RH,1,2024-06-06,2026-11-25
+ERP_0471,chantal.nguyen ,CHANTAL.NGUYEN@ENTREPRISE.MA,M0471,Saisie de facture fournisseur,1,2024-07-30,2026-11-15
 ERP_0472,valerie.foucher,valerie.foucher@entreprise.ma,M0472,Saisie de facture fournisseur,0,2023-11-06,2026-09-02
 ERP_0473,jeanne.royer,jeanne.royer@entreprise.ma,M0473,Opérateur production,1,2024-09-27,2026-11-02
 ERP_0474,tristan.moulin,tristan.moulin@entreprise.ma,M0474,Support technique,1,2024-12-22,2026-11-01
 ERP_0475,veronique.fernandez,veronique.fernandez@entreprise.ma,M0475,Support technique,1,2023-02-16,2026-11-19
 ERP_0476,roger.lebreton,roger.lebreton@entreprise.ma,M0476,Chargé commercial,1,2023-07-29,2026-11-15
-ERP_0477,patrick.hamel,patrick.hamel@entreprise.ma,M0477,Chargé commercial,1,2023-07-31,2026-11-27
-ERP_0478,celina.colas,celina.colas@entreprise.ma,M0478,Gestionnaire RH,1,2025-01-06,2026-11-11
+ERP_0477,patrick.hamel,patrick.hamel@entreprise.ma ,M0477,Chargé commercial,1,2023-07-31,2026-11-27
+ERP_0478,celina.colas,CELINA.COLAS@ENTREPRISE.MA,M0478,Gestionnaire RH,1,2025-01-06,2026-11-11
 ERP_0479,juliette.laroche,juliette.laroche@entreprise.ma,M0479,Opérateur production,1,2026-01-31,2026-11-14
 ERP_0480,alex.marques,alex.marques@entreprise.ma,M0480,Saisie de facture fournisseur,1,2023-09-24,2026-11-12
 ERP_0481,antoine.costa,antoine.costa@entreprise.ma,M0481,Gestionnaire RH,1,2023-12-14,2026-11-01
@@ -495,7 +504,7 @@ ERP_0486,zacharie.guyot,zacharie.guyot@entreprise.ma,M0486,Gestionnaire RH,1,202
 ERP_0487,jeannine.boutin,jeannine.boutin@entreprise.ma,M0487,Opérateur production,1,2025-07-23,2026-11-10
 ERP_0488,robert.berthelot,robert.berthelot@entreprise.ma,M0488,Saisie de facture fournisseur,1,2023-07-25,2026-11-28
 ERP_0489,alain.blondel,alain.blondel@entreprise.ma,M0489,Opérateur production,1,2024-07-01,2026-11-14
-ERP_0490,laurent.clement,laurent.clement@entreprise.ma,M0490,Opérateur production,1,2025-07-13,2026-11-01
+ERP_0490,laurent.clement,Laurent.clement@entreprise.ma,M0490,Opérateur production,1,2025-07-13,2026-11-01
 ERP_0491,olivier.fouquet,olivier.fouquet@entreprise.ma,M0491,Gestionnaire RH,1,2024-07-12,2026-11-10
 ERP_0492,anouk.camus,anouk.camus@entreprise.ma,M0492,Gestionnaire RH,1,2024-03-01,2026-11-06
 ERP_0493,frederique.thierry,frederique.thierry@entreprise.ma,M0493,Opérateur production,1,2023-07-11,2026-11-13
@@ -503,8 +512,8 @@ ERP_0494,olivier.blot,olivier.blot@entreprise.ma,M0494,Saisie de facture fournis
 ERP_0495,christelle.imbert,christelle.imbert@entreprise.ma,M0495,Chargé commercial,1,2024-07-05,2026-11-26
 ERP_0496,michele.marin,michele.marin@entreprise.ma,M0496,Chargé commercial,1,2022-11-03,2026-11-10
 ERP_0497,caroline.durand,caroline.durand@entreprise.ma,M0497,Saisie de facture fournisseur,1,2023-02-15,2026-11-22
-ERP_0498,eric.cousin,eric.cousin@entreprise.ma,M0498,Opérateur production,1,2023-09-04,2026-11-13
-ERP_0499,matthieu.lebon,matthieu.lebon@entreprise.ma,M0499,Administration système ERP,1,2025-07-16,2026-11-08
+ERP_0498,eric.cousin,eric.cousin@entreprise.ma ,M0498,Opérateur production,1,2023-09-04,2026-11-13
+ERP_0499,matthieu.lebon,matthieu.lebon@entreprise.ma,M0499,Administrateur systeme,1,2025-07-16,2026-11-08
 ERP_0499,matthieu.lebon,matthieu.lebon@entreprise.ma,M0499,Rôle comptable (saisie / validation),1,2025-07-16,2026-11-08
 ERP_0500,marine.berger,marine.berger@entreprise.ma,M0500,Support technique,1,2023-02-27,2026-11-26
 ERP_0501,eleonore.barre,eleonore.barre@entreprise.ma,M9101,Opérateur production,1,2025-11-26,2026-11-21

@@ -1,0 +1,48 @@
+type,nom,departement,socle_commun
+groupe_ad,GRP_Messagerie,COMMUN,1
+groupe_ad,GRP_Intranet,COMMUN,1
+groupe_ad,GRP_Finance,Finance,0
+groupe_ad,GRP_IT,IT,0
+groupe_ad,GRP_RH,RH,0
+groupe_ad,GRP_Commercial,Commercial,0
+groupe_ad,GRP_Production,Production,0
+role_erp,Saisie de facture fournisseur,Finance,0
+role_erp,Consultation comptable,Finance,0
+role_erp,Rapprochement bancaire,Finance,0
+role_erp,Suivi des immobilisations,Finance,0
+role_erp,Reporting financier,Finance,0
+role_erp,Gestion des notes de frais,Finance,0
+role_erp,Support technique,IT,0
+role_erp,Supervision infrastructure,IT,0
+role_erp,Gestion des tickets,IT,0
+role_erp,Gestion des sauvegardes,IT,0
+role_erp,Gestion des licences,IT,0
+role_erp,Supervision réseau,IT,0
+role_erp,Gestionnaire RH,RH,0
+role_erp,Consultation dossiers personnel,RH,0
+role_erp,Suivi des congés,RH,0
+role_erp,Gestion des formations,RH,0
+role_erp,Suivi du recrutement,RH,0
+role_erp,Reporting RH,RH,0
+role_erp,Chargé commercial,Commercial,0
+role_erp,Suivi clients,Commercial,0
+role_erp,Gestion des devis,Commercial,0
+role_erp,Suivi des commandes clients,Commercial,0
+role_erp,Reporting ventes,Commercial,0
+role_erp,Gestion des prospects,Commercial,0
+role_erp,Opérateur production,Production,0
+role_erp,Planification production,Production,0
+role_erp,Suivi des stocks,Production,0
+role_erp,Contrôle qualité,Production,0
+role_erp,Gestion de maintenance,Production,0
+role_erp,Reporting production,Production,0
+role_erp,Création fournisseur,Finance,0
+role_erp,Modification du RIB fournisseur,Finance,0
+role_erp,Ordonnancement / paiement,Finance,0
+role_erp,Validation / approbation de facture,Finance,0
+role_erp,Saisie d'écriture comptable,Finance,0
+role_erp,Validation d'écriture / clôture,Finance,0
+role_erp,Rôle comptable (saisie / validation),Finance,0
+role_erp,Modification de salaire (paie),RH,0
+role_erp,Validation de la paie,RH,0
+role_erp,Administrateur systeme,IT,0

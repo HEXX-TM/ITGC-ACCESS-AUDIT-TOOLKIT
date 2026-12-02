@@ -24,7 +24,7 @@ david.pineau,AD,M0340,C-04,,anomalie,confirmé,"Compte jamais connecté, créé 
 alain.marie,AD,M0245,C-04,,non_anomalie,,Piège : compte jamais connecté mais créé il y a 20 jours
 ERP_0270,ERP,M0270,C-05,SOD-01,anomalie,confirmé,Conflit SOD-01 : Création fournisseur + Ordonnancement / paiement
 ERP_0193,ERP,M0193,C-05,SOD-03,anomalie,confirmé,Conflit SOD-03 : Saisie de facture fournisseur + Validation / approbation de facture
-ERP_0499,ERP,M0499,C-05,SOD-05,anomalie,confirmé,Conflit SOD-05 : Administration système ERP + Rôle comptable (saisie / validation)
+ERP_0499,ERP,M0499,C-05,SOD-05,anomalie,confirmé,Conflit SOD-05 : Administrateur systeme + Rôle comptable (saisie / validation)
 ERP_0089,ERP,M0089,C-05,SOD-06,anomalie,confirmé,Conflit SOD-06 : Modification de salaire (paie) + Validation de la paie
 ERP_0236,ERP,M0236,C-06,C-06a,anomalie,confirmé,Mover Production -> IT : rôle ERP résiduel « Opérateur production »
 eric.couturier,AD,M0236,C-06,C-06a,anomalie,confirmé,Mover Production -> IT : groupe AD résiduel GRP_Production
@@ -37,6 +37,11 @@ ERP_0280,ERP,M0280,C-06,C-06a,non_anomalie,,Piège : mover Production -> IT conf
 martin.boyer,AD,M0182,C-07,C-07b,anomalie,confirmé,Compte privilégié (Administrators) absent du registre approuvé
 ERP_0347,ERP,M0347,C-07,C-07c,anomalie,confirmé,Rôle admin ERP : dernière revue le 2025-07-03 (> 365 j)
 nathalie.morvan,AD,M0396,C-07,,non_anomalie,,"Piège : compte privilégié nominatif, au registre, revue à jour"
+ERP_0445,ERP,M0445,C-06,C-06b,anomalie,confirmé,Sur-habilitation : 6 rôles ERP (seuil 5)
+ERP_0370,ERP,M0370,C-06,C-06b,non_anomalie,,Piège : exactement 5 rôles ERP (seuil 5 non dépassé)
+franck.merle,AD,M0349,C-02,C-02a,non_anomalie,,"Piège : employeeID vide en AD, salarié retrouvé par email (clé de niveau 2), pas un orphelin"
+luce.legendre,AD,M0330,C-02,C-02a,non_anomalie,,"Piège : homonymes Luce Legendre (M0330 et M0412), à départager par le matricule, jamais par nom + prénom"
+luce.legendre2,AD,M0412,C-02,C-02a,non_anomalie,,"Piège : homonymes Luce Legendre (M0330 et M0412), à départager par le matricule, jamais par nom + prénom"
 thibault.dupre,AD,,C-02,C-02a,anomalie,confirmé,Compte orphelin AD actif : aucun enregistrement RH
 ines.tessier,AD,,C-02,C-02a,anomalie,confirmé,Compte orphelin AD actif : aucun enregistrement RH
 christelle.lenoir,AD,,C-02,C-02a,anomalie,confirmé,Compte orphelin AD actif : aucun enregistrement RH
